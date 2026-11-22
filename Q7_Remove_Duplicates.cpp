@@ -1,25 +1,28 @@
 #include <iostream>
 using namespace std;
+
 int main() {
-    int arr[8]={4, 2, 2, 7, 4, 9, 7, 1};
-    int n=8,result[8],resultSize=0;
-    for (int i = 0; i < n; i++){
-        bool duplicate = false;
-        for (int j = 0; j < resultSize;j++){
-            if (arr[i]==result[j]){
-                duplicate=true;
-                break;
+    int arr[4] = {41};
+    int n = 8;
+
+    // Do not create a new array; remove duplicates in the same array.
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (arr[i] == arr[j]) {
+                for (int k = j; k < n - 1; k++) {
+                    arr[k] = arr[k + 1];
+                }
+                n--;
+                j--;
             }
         }
-        if (!duplicate){
-            result[resultSize]=arr[i];
-            resultSize++;
-        }
     }
-    cout<<"After removing duplicates: ";
-    for (int i=0;i<resultSize;i++){
-        cout<<result[i]<<" ";
+
+    cout << "After removing duplicates: ";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
     }
-    cout<<endl;
+    cout << endl;
+
     return 0;
 }

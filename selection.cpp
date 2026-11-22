@@ -10,9 +10,7 @@ int main(){
                 max=j;
             }
         }
-        int temp=arr[i];
-        arr[i]=arr[max];
-        arr[max]=temp;
+        swap(arr[i],arr[max]);
     }
     //print the sorted array
     for(int i=0;i<6;i++){

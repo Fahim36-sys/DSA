@@ -147,3 +147,49 @@ Algorithm Largest_Element_In_Each_Row(A, r, c)
         Print "Largest element in row ", i, " = ", largest
     End For
 End Algorithm
+
+11. Matrix Multiplication Pseudocode
+Algorithm Matrix_Multiplication(A, B, r1, c1, r2, c2)
+    If c1 != r2 then
+        Print "Matrix multiplication not possible"
+        Return
+    End If
+    Create C[r1][c2]
+    For i <- 0 to r1-1 do
+        For j <- 0 to c2-1 do
+            C[i][j] <- 0
+            For k <- 0 to c1-1 do
+                C[i][j] <- C[i][j] + A[i][k] * B[k][j]
+            End For
+        End For
+    End For
+    Print C
+End Algorithm
+
+12. matrix addition pseudocode
+Algorithm Matrix_Addition(A, B, r, c)
+    Create C[r][c]
+     if(r == c) then
+        For i <- 0 to r-1 do
+            For j <- 0 to c-1 do
+                C[i][j] <- A[i][j] + B[i][j]
+            End For
+        End For
+        Print C
+    else
+        Print "Matrix addition not possible"
+    end if
+End Algorithm
+
+13. Boundery sum of matrix pseudocode
+Algorithm Boundary_Sum(A, r, c)
+    boundarySum <- 0
+    For i <- 0 to r-1 do
+        For j <- 0 to c-1 do
+            If i = 0 or i = r-1 or j = 0 or j = c-1 then
+                boundarySum <- boundarySum + A[i][j]
+            End If
+        End For
+    End For
+    Print "Boundary sum = ", boundarySum
+End Algorithm
